@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState, type FormEvent } from 'react';
 import { useNavigate } from 'react-router-dom';
-import { App, Button, Checkbox, Dropdown, Input } from 'antd';
+import { App, Button, Checkbox, Dropdown, Input, Modal } from 'antd';
 import { CaretDownFilled, EyeInvisibleOutlined, EyeOutlined } from '@ant-design/icons';
 import logo from '@/assets/sanvist-logo.png';
 import qrCorner from '@/assets/login-qr-corner.png';
@@ -10,6 +10,10 @@ import {
   getThirdPartySdkDoc,
   type SettingsDocKey,
 } from '@/services/common/agreements';
+import {
+  isAccountCancelling,
+  withdrawAccountCancellation,
+} from '@/services/common/login-cancellation';
 import { pageTitle } from '@/config/app';
 import { HOME_PATH } from '@/router/resolve';
 import { STORAGE_KEYS, readText, writeText } from '@/utils/storage';
@@ -38,7 +42,13 @@ const readLang = (): LoginLang => {
  * 选择完成后回到本页；之后只能在登录后的「设置」里修改。
  * 规格见 docs/page-specs/登录.md。
  */
-export default function Login() {
+// 独立场景模拟接口返回的账号状态，共用登录页以保持两种登录方式一致。
+export default function Login({
+  accountStatus = 'active',
+}: {
+  accountStatus?: 'active' | 'cancelling';
+}) {
+  const [cancellationOpen, setCancellationOpen] = useState(false);
   const navigate = useNavigate();
   const { message } = App.useApp();
 
@@ -57,8 +67,8 @@ export default function Login() {
   const timer = useRef<number>();
 
   useEffect(() => {
-    document.title = pageTitle('登录');
-  }, []);
+    document.title = pageTitle(accountStatus === 'cancelling' ? '登录-注销中' : '登录');
+  }, [accountStatus]);
 
   // 与原型一致：语言写入 mysany_lang（含首次进入），并同步 <html lang>
   useEffect(() => {
@@ -105,6 +115,10 @@ export default function Login() {
       (username.trim() !== DEMO_ACCOUNT.user || password !== DEMO_ACCOUNT.pass)
     ) {
       message.error(t.badLogin);
+      return;
+    }
+    if (isAccountCancelling(tab === 'password' ? username.trim() : phone.trim(), accountStatus)) {
+      setCancellationOpen(true);
       return;
     }
     navigate(HOME_PATH);
@@ -273,6 +287,35 @@ export default function Login() {
           </div>
         </div>
       </div>
+      <Modal
+        title={t.cancellationTitle}
+        open={cancellationOpen}
+        centered
+        width={480}
+        maskClosable={false}
+        onCancel={() => setCancellationOpen(false)}
+        footer={[
+          <Button key="cancel" onClick={() => setCancellationOpen(false)}>
+            {t.cancelLogin}
+          </Button>,
+          <Button
+            key="withdraw"
+            type="primary"
+            onClick={() => {
+              withdrawAccountCancellation(tab === 'password' ? username.trim() : phone.trim());
+              setCancellationOpen(false);
+              message.success(t.withdrawSuccess);
+              navigate(HOME_PATH);
+            }}
+          >
+            {t.withdrawCancellation}
+          </Button>,
+        ]}
+      >
+        <p>{t.cancellationBody}</p>
+        <p>{t.cancellationDeadline}</p>
+        <p>{t.cancellationWithdraw}</p>
+      </Modal>
       <DocModal
         doc={doc ? getSettingsDoc(doc) : null}
         relatedDoc={doc === 'privacy' ? getThirdPartySdkDoc() : undefined}

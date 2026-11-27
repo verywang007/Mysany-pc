@@ -247,6 +247,8 @@ export const BUILDING_PREFIX = '/building/';
 export const LIFT_ACTIVATION_PATH = '/lift-activation';
 
 /** Cookie 同意页：全屏独立页面，路由级守卫触发（见 main.tsx） */
+export const LOGIN_CANCELLING_PATH = '/login-cancelling';
+
 export const COOKIE_CONSENT_PATH = '/cookies-consent';
 
 /**
@@ -256,6 +258,7 @@ export const COOKIE_CONSENT_PATH = '/cookies-consent';
  * （https://dzgh-test.sany.com.cn/#/project/welcome）；/lift-activation 落地页仅保留直接输 URL 访问。
  */
 export const HIDDEN_PAGES: MenuNode[] = [
+  { key: 'login-cancelling', label: '登录-注销中', path: LOGIN_CANCELLING_PATH },
   {
     key: 'lift-plan',
     label: '吊装规划',

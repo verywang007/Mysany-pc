@@ -33,6 +33,7 @@ npm run dev      # 启动开发服务器，浏览器打开 http://localhost:5174
 
 | 模块 | 页面 | 路由 | 页面规格 / 文档 |
 |---|---|---|---|
+| — | 登录-注销中（登录后提示注销冷静期） | `#/login-cancelling` | [登录](docs/page-specs/登录.md) |
 | — | 登录 | `#/login` | [登录](docs/page-specs/登录.md) |
 | — | Cookies 同意（首次进入由路由守卫触发） | `#/cookies-consent` | [Cookies 同意页](docs/page-specs/公共-Cookies同意页.md) |
 | 工作台 | 工作台 | `#/workbench` | [工作台](docs/page-specs/工作台.md) |

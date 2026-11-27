@@ -7,7 +7,7 @@ import dayjs from 'dayjs';
 import 'dayjs/locale/zh-cn';
 import { cssVars, theme } from '@/theme';
 import { registerFonts } from '@/theme/fonts';
-import { COOKIE_CONSENT_PATH, LIFT_ACTIVATION_PATH } from '@/config/menu';
+import { COOKIE_CONSENT_PATH, LIFT_ACTIVATION_PATH, LOGIN_CANCELLING_PATH } from '@/config/menu';
 import BasicLayout from '@/layouts/BasicLayout';
 import { RequireConsent } from '@/router/guard';
 import { LOGIN_PATH } from '@/router/resolve';
@@ -50,11 +50,21 @@ createRoot(document.getElementById('root')!).render(
             />
             {/* 登录页与主布局内的所有页面：未完成 Cookie 同意时强制跳同意页 */}
             <Route
+              path={LOGIN_CANCELLING_PATH}
+              element={
+                <RequireConsent>
+                  <Suspense fallback={null}>
+                    <Login key="cancelling" accountStatus="cancelling" />
+                  </Suspense>
+                </RequireConsent>
+              }
+            />
+            <Route
               path={LOGIN_PATH}
               element={
                 <RequireConsent>
                   <Suspense fallback={null}>
-                    <Login />
+                    <Login key="active" />
                   </Suspense>
                 </RequireConsent>
               }

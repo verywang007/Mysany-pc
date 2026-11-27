@@ -11,6 +11,16 @@ export const DEFAULT_LANG: LoginLang = 'zh-CN';
 export const isLoginLang = (v: unknown): v is LoginLang => v === 'en-US' || v === 'zh-CN';
 
 const en = {
+  cancellationTitle: 'Account cancellation in progress',
+  cancellationBody:
+    'Your account is in the cancellation cooling-off period. You must withdraw the cancellation application before logging in.',
+  cancellationDeadline:
+    'Cooling-off period ends: 2026-12-12 09:15. Your account will no longer be able to log in once cancellation is complete.',
+  cancellationWithdraw:
+    'Withdraw the cancellation application here to restore access to your account.',
+  withdrawCancellation: 'Withdraw cancellation',
+  withdrawSuccess: 'Cancellation withdrawn. Your account is active again.',
+  cancelLogin: 'Cancel login',
   label: 'English',
   htmlLang: 'en',
   scanTip: 'Scan qr code login more secure',
@@ -34,6 +44,13 @@ const en = {
 export type LoginText = typeof en;
 
 const zh: LoginText = {
+  cancellationTitle: '账号注销中',
+  cancellationBody: '您的账号正处于注销冷静期，注销期间无法登录。',
+  cancellationDeadline: '冷静期截止：2026-12-12 09:15。注销完成后，账号将停止登录。',
+  cancellationWithdraw: '如需登录，请先撤销本次注销申请，恢复账号正常使用。',
+  withdrawCancellation: '撤销注销',
+  withdrawSuccess: '已撤销注销申请，账号已恢复正常使用',
+  cancelLogin: '暂不登录',
   label: '简体中文',
   htmlLang: 'zh-CN',
   scanTip: '扫码登录更安全',
